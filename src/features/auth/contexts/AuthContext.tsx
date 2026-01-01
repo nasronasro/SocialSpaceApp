@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 import type { AuthContextType, LoginCredentials, RegisterData, User } from '../types';
 
 // Create context with undefined as default (better for TypeScript)
