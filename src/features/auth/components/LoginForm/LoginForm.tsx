@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { useLogin } from '../../hooks/useLogin';
 
-import { Link } from 'react-router-dom'; 
-
 export function LoginForm() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -152,9 +150,13 @@ export function LoginForm() {
           <div className="text-center">
             <p className="text-sm text-gray-600">
               Don't have an account?{' '}
-              <Link to="/register" className="font-medium text-blue-600 hover:text-blue-500">
-                Sign up
-              </Link>
+              <button
+              type="button"
+              onClick={() => alert('Registration coming soon!')}
+              className="font-medium text-blue-600 hover:text-blue-500"
+            >
+              Sign up
+            </button>
             </p>
           </div>
         </form>
