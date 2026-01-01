@@ -16,22 +16,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     setError(null);
     try {
-      // TODO: Replace with actual API call
+      const isEmail = credentials.identifier.includes('@');
+      
       const mockUser: User = {
-        id: '1',
-        email: credentials.identifier.includes('@') 
-          ? credentials.identifier 
-          : 'test@example.com',
-        username: 'testuser',
-        displayName: 'Test User',
+        id: Date.now().toString(), 
+        email: isEmail ? credentials.identifier : `${credentials.identifier}@example.com`,
+        username: isEmail ? credentials.identifier.split('@')[0] : credentials.identifier,
+        displayName: isEmail 
+          ? credentials.identifier.split('@')[0].charAt(0).toUpperCase() + credentials.identifier.split('@')[0].slice(1)
+          : credentials.identifier.charAt(0).toUpperCase() + credentials.identifier.slice(1),
+        bio: 'Welcome to my blog!',
+        avatarUrl: `https://ui-avatars.com/api/?name=${encodeURIComponent(
+          isEmail ? credentials.identifier.split('@')[0] : credentials.identifier
+        )}&background=random`,
         dateJoined: new Date().toISOString(),
+        lastLogin: new Date().toISOString(),
       };
+      
       setUser(mockUser);
       localStorage.setItem('user', JSON.stringify(mockUser));
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Login failed';
       setError(message);
-      throw err; 
+      throw err;
     } finally {
       setIsLoading(false);
     }
