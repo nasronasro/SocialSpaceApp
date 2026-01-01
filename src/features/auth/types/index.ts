@@ -14,16 +14,17 @@ export interface User {
 
 // Request/Input types
 export interface LoginCredentials {
-  identifier: string; // can be either email or 
+  identifier: string;
   password: string;
 }
 
-export interface RegisterData extends LoginCredentials {
-  email:string;
+export interface RegisterData {
+  email: string;
   username: string;
-  displayName: string;
   password: string;
+  displayName: string;
   bio?: string;
+  avatarUrl?: string;
 }
 
 // State types
