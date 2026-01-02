@@ -1,5 +1,5 @@
 import { createContext, useState, type ReactNode } from 'react';
-import type { AuthContextType, LoginCredentials, RegisterData, User } from '../types';
+import type { AuthContextType, ChangePasswordData, LoginCredentials, RegisterData, UpdateProfileData, User } from '../types';
 
 // Create context with undefined as default (better for TypeScript)
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -79,6 +79,82 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser({ ...user, ...userData });
   };
 
+  const updateAccount = async (data: UpdateProfileData) => {
+  setIsLoading(true);
+  setError(null);
+  try {
+    if (!user) throw new Error('Not authenticated');
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    const updatedUser = {
+      ...user,
+      ...data,
+      // Only update fields that were provided
+      displayName: data.displayName || user.displayName,
+      bio: data.bio !== undefined ? data.bio : user.bio,
+      avatarUrl: data.avatarUrl || user.avatarUrl,
+    };
+    
+    setUser(updatedUser);
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Update failed';
+    setError(message);
+    throw err;
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+const changePassword = async (data: ChangePasswordData) => {
+  setIsLoading(true);
+  setError(null);
+  try {
+    if (!user) throw new Error('Not authenticated');
+    
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+
+    console.log('Password changed successfully', {
+      userId: user.id,
+
+    });
+
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Password change failed';
+    setError(message);
+    throw err;
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+const deleteAccount = async () => {
+  setIsLoading(true);
+  setError(null);
+  try {
+    if (!user) throw new Error('Not authenticated');
+    
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // Clear user data
+    setUser(null);
+    localStorage.removeItem('user');
+    
+    // In real app, call backend to delete account
+    console.log('Account deleted:', user.id);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Account deletion failed';
+    setError(message);
+    throw err;
+  } finally {
+    setIsLoading(false);
+  }
+};
+
   const value: AuthContextType = {
     user,
     isLoading,
@@ -88,7 +164,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout,         
     register,       
     clearError,     
-    updateProfile,  
+    updateProfile,
+    updateAccount, 
+    changePassword, 
+    deleteAccount,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
