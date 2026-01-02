@@ -1,6 +1,7 @@
 // Export components
 export { LoginForm } from './components/LoginForm';
 export { RegisterForm } from './components/RegisterForm';
+export { EditProfile } from './components/EditProfile';
 
 // Export hooks
 export { useAuth } from './hooks/useAuth';

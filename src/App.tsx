@@ -1,6 +1,6 @@
 // App.tsx
 import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
-import { AuthProvider, RegisterForm, useAuth } from './features/auth';
+import { AuthProvider, EditProfile, RegisterForm, useAuth } from './features/auth';
 import { LoginForm } from './features/auth';
 
 // A component to show auth status
@@ -51,6 +51,11 @@ function Navigation() {
               {isAuthenticated && (
                 <Link to="/dashboard" className="text-gray-700 hover:text-gray-900 px-3 py-2">
                   Dashboard
+                </Link>
+              )}
+              {isAuthenticated && (
+                <Link to="/settings" className="text-gray-700 hover:text-gray-900 px-3 py-2">
+                  Settings
                 </Link>
               )}
               
@@ -158,6 +163,14 @@ function AppContent() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/settings" 
+            element={
+              <ProtectedRoute>
+                <EditProfile />
               </ProtectedRoute>
             } 
           />
