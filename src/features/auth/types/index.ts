@@ -35,6 +35,18 @@ export interface AuthState {
   isAuthenticated: boolean;
 }
 
+export interface UpdateProfileData {
+  displayName?: string;
+  bio?: string;
+  avatarUrl?: string;
+}
+
+export interface ChangePasswordData {
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
 // Context/API types
 export interface AuthContextType extends AuthState {
   login: (credentials: LoginCredentials) => Promise<void>;
@@ -42,6 +54,9 @@ export interface AuthContextType extends AuthState {
   register: (data: RegisterData) => Promise<void>;
   clearError: () => void;
   updateProfile: (userData: Partial<User>) => Promise<void>;
+  updateAccount: (data: UpdateProfileData) => Promise<void>;
+  changePassword: (data: ChangePasswordData) => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 // Utility types (optional)
