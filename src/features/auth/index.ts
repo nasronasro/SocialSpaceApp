@@ -1,4 +1,14 @@
+// Export components
 export { LoginForm } from './components/LoginForm';
-export { AuthProvider } from './contexts';
-export { useAuth, useLogin, useRegister } from './hooks';
-export type { User, LoginCredentials, RegisterData, AuthContextType } from './types';
+export { RegisterForm } from './components/RegisterForm';
+
+// Export hooks
+export { useAuth } from './hooks/useAuth';
+export { useLogin } from './hooks/useLogin';
+export { useRegister } from './hooks/useRegister';
+
+// Export context
+export { AuthProvider } from './contexts/AuthContext';
+
+// Export types
+export type { User, LoginCredentials, RegisterData } from './types';
